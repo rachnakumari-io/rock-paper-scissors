@@ -12,39 +12,49 @@ function getcomputerchoice() {
        { console.log("scissors");
         return("scissors");}
 }
-function gethumanchoice() {
-    const choices = ["rock", "paper", "scissors"];
-    let humanChoice = prompt("rock, paper, or scissors?");
-    console.log(humanChoice);
-    return humanChoice;
-}
+
 let humanscore=0;
 let computerscore=0;
 let playgame=0;
 
 function playround(humanchoice, computerchoice) 
 
-{    if (humanchoice === computerchoice) {
+{  if (playgame >= 5) {
+    console.log("Game over!");
+    return;
+  }
+    
+    if (humanchoice === computerchoice) {
         console.log("It's a tie!");
-        playgame++;
+        
     } else if ((humanchoice === "rock" && computerchoice === "scissors") ||
                (humanchoice === "paper" && computerchoice === "rock") ||
                (humanchoice === "scissors" && computerchoice === "paper")) {
         console.log("You win!");
         humanscore++;
-        playgame++;
+        
         
     } else {
         console.log("Computer wins!");
         computerscore++;
-        playgame++;
+        
         
     }
-}
-for (let i = 0; i < 5; i++) {
-let humanchoice=gethumanchoice();
-let computerchoice=getcomputerchoice();
+    playgame++;
 
-playround(humanchoice, computerchoice);}
+
 if(playgame===5)
-    console.log("Final Score - You: " + humanscore + " Computer: " + computerscore);
+    console.log("Final Score - You: " + humanscore + " Computer: " + computerscore);}
+
+const rockButton = document.querySelector("#rock");
+rockButton.addEventListener("click", function() {
+    playround("rock", getcomputerchoice());
+});
+const paperButton = document.querySelector("#paper");
+paperButton.addEventListener("click", function() {
+    playround("paper", getcomputerchoice());
+});  
+const scissorsButton = document.querySelector("#scissors");
+scissorsButton.addEventListener("click", function() {
+    playround("scissors", getcomputerchoice());
+});
